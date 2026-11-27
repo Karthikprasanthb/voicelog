@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VoiceLog</title>
+<meta name="theme-color" content="#0B5D7A">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VoiceLog">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor" opacity=".18"/><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z" transform="translate(3.6 3) scale(.7)"/></svg>
+      <h1>VoiceLog</h1>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" data-tab="log" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4v2h12V7H6zm0 4v2h12v-2H6zm0 4v2h8v-2H6z"/></svg><span>Log</span></button>
+      <button class="tab" data-tab="dash" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V10h4v10H4zm6 0V4h4v16h-4zm6 0v-7h4v7h-4z"/></svg><span>Dashboard</span></button>
+      <button class="tab" data-tab="ask" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/></svg><span>Ask</span></button>
+    </nav>
+    <div class="side-foot">
+      <button id="install" class="btn ghost" hidden>Install app</button>
+      <p class="hint-small">English · தமிழ் · हिन्दी<br>Press <kbd>M</kbd> to start or stop the mic</p>
+    </div>
+  </aside>
+
+  <div class="content">
+    <div id="banner" class="banner" hidden></div>
+
+    <main>
+      <!-- LOG -->
+      <section id="tab-log" class="panel">
+        <div class="log-grid">
+          <div class="col-a">
+            <div class="controls">
+              <label>Language
+                <select id="lang">
+                  <option value="auto">Auto</option>
+                  <option value="en">English</option>
+                  <option value="ta">தமிழ்</option>
+                  <option value="hi">हिन्दी</option>
+                </select>
+              </label>
+              <label>Operator
+                <select id="operator">
+                  <option>Ravi</option>
+                  <option>Selvi</option>
+                  <option>Imran</option>
+                </select>
+              </label>
+            </div>
+
+            <p id="status" class="status" role="status" aria-live="polite">Tap the mic and speak.</p>
+            <div id="transcript" class="transcript" aria-label="What I heard"></div>
+
+            <div id="permission" class="notice" hidden>
+              <strong>Microphone is blocked.</strong>
+              <ol>
+                <li>Click the lock icon next to the web address.</li>
+                <li>Set Microphone to Allow.</li>
+                <li>Reload the page, or type your entry below.</li>
+              </ol>
+            </div>
+
+            <button id="typed-toggle" class="link">Type instead</button>
+            <div id="typed" class="typed" hidden>
+              <label for="typed-text">Type your entry (or dictate with Wispr Flow) and press Enter</label>
+              <textarea id="typed-text" rows="3" placeholder="Work order 4521, 120 done, 6 rejected for surface damage, machine 3 stopped 15 minutes for tool change"></textarea>
+              <div class="row wrap"><button id="typed-go" class="btn primary">Read my entry</button><button id="manual" class="btn">Fill manually</button></div>
+            </div>
+          </div>
+
+          <div class="col-b">
+            <div id="draft" class="card" hidden>
+              <h2>Check this entry</h2>
+              <div id="draft-fields" class="fields"></div>
+              <div class="row">
+                <button id="draft-save" class="btn primary grow">Save</button>
+                <button id="draft-discard" class="btn">Discard</button>
+              </div>
+            </div>
+            <div class="card example">
+              <h2>Say it the way you talk</h2>
+              <p>Work order 4521, machine 3, 120 done, 6 rejected for surface damage, 15 minutes stopped for tool change.</p>
+              <p lang="ta">மெஷின் 3, வொர்க் ஆர்டர் 4521, 120 முடிந்தது, 6 ரிஜெக்ட், 15 நிமிடம் நிறுத்தம்.</p>
+              <p lang="hi">मशीन 3, वर्क ऑर्डर 4521, 120 पूरे, 6 रिजेक्ट, 15 मिनट बंद।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="tab-dash" class="panel" hidden>
+        <div class="row wrap tools">
+          <button id="demo" class="btn">Load demo data</button>
+          <button id="export" class="btn">Export CSV</button>
+          <button id="clear" class="btn">Clear all</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span class="kpi-label">Produced today</span><span id="kpi-done" class="kpi-value">0</span></div>
+          <div class="kpi"><span class="kpi-label">Rejection rate</span><span id="kpi-rate" class="kpi-value">0%</span></div>
+          <div class="kpi"><span class="kpi-label">Downtime (min)</span><span id="kpi-down" class="kpi-value">0</span></div>
+          <div class="kpi"><span class="kpi-label">Active work orders</span><span id="kpi-wo" class="kpi-value">0</span></div>
+        </div>
+        <div class="dash-grid">
+          <div class="card"><h2>Rejects by reason, today</h2><div id="chart-reasons" class="bars"></div></div>
+          <div class="card"><h2>Downtime by machine, today</h2><div id="chart-machines" class="bars"></div></div>
+        </div>
+        <div class="card"><h2>Latest entries</h2><ul id="feed" class="feed"></ul></div>
+      </section>
+
+      <!-- ASK -->
+      <section id="tab-ask" class="panel" hidden>
+        <p id="ask-status" class="status" role="status" aria-live="polite">Tap the mic and ask, for example: “Why did rejections go up today?”</p>
+        <div id="ask-transcript" class="transcript"></div>
+        <div id="ask-card" class="card" hidden>
+          <span id="ask-mode" class="pill"></span>
+          <p id="ask-answer" class="answer"></p>
+          <h3>Entries used</h3>
+          <ul id="ask-used" class="feed"></ul>
+        </div>
+        <label for="ask-text" class="sr">Type a question</label>
+        <div class="row">
+          <input id="ask-text" type="text" placeholder="Or type a question">
+          <button id="ask-go" class="btn primary">Ask</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="micbar" id="micbar">
+  <button id="mic" class="mic" aria-label="Start listening">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/>
+    </svg>
+  </button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
