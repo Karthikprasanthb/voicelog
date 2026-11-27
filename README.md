@@ -14,7 +14,6 @@ Voice-first shop-floor logging for small manufacturers. Speak in English, Tamil 
     export OPENAI_API_KEY=sk-...     (Mac/Linux)
     uvicorn main:app --port 3010
 
-Open http://localhost:3010 in Chrome. Without a key the app still opens and shows "Key not set".
 
 ## Test
     pytest tests
